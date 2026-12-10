@@ -1,6 +1,6 @@
 /* Studio Yuch PWA protocol 4: network-first navigation, scoped cache, exact build handshake. */
 const YUCH_SW_PROTOCOL=4;
-const VERSION="0.6-1796917796412";
+const VERSION="0.7-1796929364346";
 const PREFIX='yuch:'+self.registration.scope+':';
 const CACHE=PREFIX+VERSION;
 const DOC=new URL('index.html',self.registration.scope).href;
@@ -26,7 +26,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   if(!await sameBuild(response))throw new Error('Wrong or unavailable release document');
   await cache.put(ROOT,response.clone());
   await cache.put(DOC,response);
-  for(const path of REQUIRED){const url=absolute(path);if(url!==DOC){const r=await fetch(url,{cache:'reload'});if(!r.ok)throw new Error('Required resource '+path);await cache.put(url,r);}}
+  for(const path of REQUIRED){const url=absolute(path);if(url!==DOC){const r=await fetch(url,{cache:'reload'});if(!r.ok)throw new Error('Required resource '+path);if(path==='./content/library.js'&&!(await r.clone().text()).startsWith('/* STYUCHI RELEASE '+VERSION+' */\n'))throw new Error('Wrong library release');await cache.put(url,r);}}
   await Promise.all(OPTIONAL.map(async path=>{try{const url=absolute(path);const r=await fetch(url,{cache:'reload'});if(r.ok)await cache.put(url,r);}catch(e){console.warn('Optional icon/manifest unavailable',path);}}));
   await self.skipWaiting();
  }catch(error){await caches.delete(CACHE);throw error;}
