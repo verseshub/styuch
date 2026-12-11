@@ -12,7 +12,7 @@
 
 
 
-<meta name="yuch-version" content="0.8-1796991975482">
+<meta name="yuch-version" content="0.8-1796993748576">
 <meta name="theme-color" content="#132b30"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="СТЮЧи">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png"><link rel="shortcut icon" href="./favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -58,7 +58,7 @@ window.addEventListener('hashchange',render);render();
 
 <script id="yuch-pwa-loader">
 (()=>{
- const VERSION="0.8-1796991975482", REQUIRED=["./index.html","./content/library.js","./media/audio/pro-ai/2025-08-14-2640-8281776-267d4b22.mp3","./media/audio/book-47/2014-04-03-4312-3920372-99427245.mp3"];
+ const VERSION="0.8-1796993748576", REQUIRED=["./index.html","./content/library.js","./media/audio/pro-ai/2025-08-14-2640-8281776-267d4b22.mp3","./media/audio/book-47/2014-04-03-4312-3920372-99427245.mp3"];
  const set=(state,text)=>{document.documentElement.dataset.yuchOffline=state;document.documentElement.dataset.yuchOfflineDetail=text;};
  const workerVersion=controller=>new Promise(resolve=>{if(!controller)return resolve(null);const ch=new MessageChannel();const timeout=setTimeout(()=>{ch.port1.close();resolve(null);},1000);ch.port1.onmessage=e=>{clearTimeout(timeout);ch.port1.close();resolve(e.data);};try{controller.postMessage('YUCH_VERSION',[ch.port2]);}catch(e){clearTimeout(timeout);resolve(null);}});
  async function verify(reg){
