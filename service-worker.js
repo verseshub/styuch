@@ -1,11 +1,11 @@
 /* Studio Yuch PWA protocol 4: network-first navigation, scoped cache, exact build handshake. */
 const YUCH_SW_PROTOCOL=4;
-const VERSION="0.7-1796929364346";
+const VERSION="0.9-1796972671850";
 const PREFIX='yuch:'+self.registration.scope+':';
 const CACHE=PREFIX+VERSION;
 const DOC=new URL('index.html',self.registration.scope).href;
 const ROOT=new URL('./',self.registration.scope).href;
-const REQUIRED=["./index.html","./content/library.js"];
+const REQUIRED=["./index.html","./content/library.js","./media/audio/pro-ai/2025-08-14-2640-8281776-267d4b22.mp3","./media/audio/book-47/2014-04-03-4312-3920372-99427245.mp3"];
 const OPTIONAL=["./yuch-icons/0.3/icon-192.png","./icon-192.png","./yuch-icons/0.3/icon-512.png","./icon-512.png","./yuch-icons/0.3/apple-touch-icon.png","./apple-touch-icon.png","./yuch-icons/0.3/favicon-32.png","./favicon-32.png","./yuch-icons/0.3/favicon-16.png","./favicon-16.png","./yuch-icons/0.3/favicon.ico","./favicon.ico","./yuch-icons/0.3/icon-maskable.png","./icon-maskable.png","./manifest.webmanifest"];
 const absolute=p=>new URL(p,self.registration.scope).href;
 const NAV_TIMEOUT=1500;
