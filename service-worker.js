@@ -1,6 +1,6 @@
 /* Studio Yuch PWA protocol 5: core-first install, resumable media cache, network fallback. */
 const YUCH_SW_PROTOCOL=5;
-const VERSION="1.0-20261213-analytics";
+const VERSION="1.1-20261213-layout";
 const PREFIX='yuch:'+self.registration.scope+':';
 const CACHE=PREFIX+VERSION;
 const DOC=new URL('index.html',self.registration.scope).href;
